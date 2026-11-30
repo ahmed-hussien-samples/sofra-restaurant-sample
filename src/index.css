@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 24% 98%;
+    --foreground: 200 24% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 24% 12%;
+    --primary: 174 72% 26%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 174 60% 95%;
+    --secondary: 190 20% 94%;
+    --secondary-foreground: 200 24% 16%;
+    --muted: 190 18% 95%;
+    --muted-foreground: 200 10% 42%;
+    --accent: 174 55% 93%;
+    --accent-foreground: 174 72% 20%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 195 16% 88%;
+    --input: 195 16% 86%;
+    --ring: 174 72% 26%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 200 22% 7%;
+    --foreground: 190 12% 94%;
+    --card: 200 20% 10%;
+    --card-foreground: 190 12% 94%;
+    --primary: 174 55% 45%;
+    --primary-foreground: 200 30% 8%;
+    --primary-soft: 174 40% 16%;
+    --secondary: 200 16% 15%;
+    --secondary-foreground: 190 12% 92%;
+    --muted: 200 16% 14%;
+    --muted-foreground: 195 10% 62%;
+    --accent: 174 35% 18%;
+    --accent-foreground: 174 60% 82%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 14% 19%;
+    --input: 200 14% 22%;
+    --ring: 174 55% 45%;
+  }
+
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply overflow-x-hidden bg-background text-foreground antialiased; font-feature-settings: 'cv02', 'cv03', 'cv04'; }
+  html[dir='rtl'] body { @apply font-arabic; }
+  ::selection { background: hsl(var(--primary) / 0.18); }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 999px; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media print {
+  aside, header, nav, .no-print { display: none !important; }
+  .lg\:ps-64 { padding-inline-start: 0 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  body { background: #fff !important; }
+  .print-card { border: none !important; box-shadow: none !important; }
+}
